@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civil Billing Academy | Automation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#121d32;border-bottom:1px solid #34435e}
+h1{margin:0;color:#45d6c5;font-size:23px}
+header p{color:#aab8d0;margin-bottom:0}
+nav{display:flex;gap:8px;padding:12px;overflow:auto}
+button{background:#19314b;color:white;border:1px solid #385574;padding:12px 16px;border-radius:9px;cursor:pointer;min-height:44px}
+button.active,button.primary{background:#087f79;border-color:#087f79}
+main{padding:14px;max-width:1000px;margin:auto}
+.page{display:none}.page.show{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#15233a;border:1px solid #34445e;padding:17px;border-radius:12px;margin-bottom:12px}
+.number{font-size:27px;color:#45d6c5;font-weight:bold}
+h2{font-size:20px}
+label{display:block;margin:13px 0 6px;color:#b9c9df}
+input,textarea,select{width:100%;padding:12px;background:#0b1628;color:white;border:1px solid #52647f;border-radius:8px;font-size:15px}
+textarea{min-height:115px}
+.action{margin-top:12px;width:100%}
+small,.muted{color:#aab8d0}
+.item{padding:12px;border-bottom:1px solid #34445e}
+footer{text-align:center;padding:25px;color:#9aabc5}
+</style>
+</head>
+<body>
+<header>
+<h1> CIVIL BILLING ACADEMY</h1>
+<p>AI Content & YouTube Automation Dashboard</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Dashboard</button>
+<button onclick="showPage('script',this)">AI Script</button>
+<button onclick="showPage('planner',this)">Content Planner</button>
+<button onclick="showPage('settings',this)">YouTube Setup</button>
+</nav>
+
+<main>
+<section id="home" class="page show">
+<h2>Automation Dashboard</h2>
+<div class="cards">
+<div class="card">Videos planned<div class="number" id="videoCount">0</div></div>
+<div class="card">Posts planned<div class="number" id="postCount">0</div></div>
+<div class="card">Total content<div class="number" id="totalCount">0</div></div>
+</div>
+<div class="card">
+<h2>Daily Content Targets</h2>
+<p>🎬 Videos: 2 per day</p>
+<p>📸 Educational images: 10 per day</p>
+<p>📚 Topics: BOQ, IS Codes, Quality Testing, Rate Analysis</p>
+<p class="muted">These are planning targets, not automatic uploads.</p>
+</div>
+<div class="card">
+<h2>Quick Start</h2>
+<button class="primary action" onclick="showPage('script')">Create Video Script</button>
+<button class="action" onclick="showPage('planner')">Add Content to Planner</button>
+</div>
+</section>
+
+<section id="script" class="page">
+<h2>AI Script Generator</h2>
+<div class="card">
+<label>Video Topic</label>
+<input id="topic" placeholder="Example: BOQ kaise banate hain?">
+<label>Language</label>
+<select id="language"><option>Hinglish</option><option>Hindi</option><option>English</option></select>
+<label>Duration</label>
+<select id="duration"><option>60 seconds</option><option>30 seconds</option><option>3 minutes</option></select>
+<button class="primary action" onclick="generate()">Generate Script</button>
+<label>Generated Script</label>
+<textarea id="result" placeholder="Your script will appear here..."></textarea>
+<button class="action" onclick="copyScript()">Copy Script</button>
+</div>
+</section>
+
+<section id="planner" class="page">
+<h2>Content Planner</h2>
+<div class="card">
+<label>Content Title</label>
+<input id="title" placeholder="Enter video or post title">
+<label>Content Type</label>
+<select id="type"><option>Video</option><option>Educational Image</option></select>
+<label>Publish Date</label>
+<input id="date" type="date">
+<button class="primary action" onclick="addContent()">Save to Planner</button>
+</div>
+<div class="card">
+<h2>Scheduled Content</h2>
+<div id="queue">No content added yet.</div>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h2>YouTube Connection</h2>
+<div class="card">
+<p>Connect your Civil Billing Academy YouTube channel using Google's official authorization.</p>
+<p class="muted">OAuth connection and YouTube Data API backend are not configured in this starter website.</p>
+<label>YouTube Channel Name</label>
+<input placeholder="Civil Billing Academy">
+<label>Channel ID</label>
+<input placeholder="Enter your channel ID">
+<p>To enable automatic publishing, configure Google Cloud, YouTube Data API v3, OAuth consent and a secure backend.</p>
+<button class="action" onclick="alert('YouTube API setup is required before publishing can be enabled.')">Check Connection Requirements</button>
+</div>
+<div class="card">
+<h2>Automation Status</h2>
+<p>Dashboard: <b>Active</b></p>
+<p>Script generator: <b>Template mode</b></p>
+<p>YouTube publishing: <b>Not connected</b></p>
+<p>Scheduled uploads: <b>Not activated</b></p>
+</div>
+</section>
+</main>
+<footer>Civil Billing Academy | Learn • Build • Grow</footer>
+
+<script>
+const getItems=()=>JSON.parse(localStorage.getItem('cbaItems')||'[]');
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function generate(){
+const t=document.getElementById('topic').value.trim();
+const l=document.getElementById('language').value;
+const d=document.getElementById('duration').value;
+if(!t){alert('Please enter a topic');return}
+document.getElementById('result').value=
+`Topic: ${t}\nLanguage: ${l}\nDuration: ${d}\n\nHOOK:\nHello engineers! Aaj hum samjhenge ${t}.\n\nEXPLANATION:\nIs topic ko step by step samjhein. Sabse pehle basic concept samjhein, phir site par iska practical application dekhein. Measurement, calculation aur applicable IS Code ko verify karna zaroori hai.\n\nPRACTICAL TIP:\nSite par kaam shuru karne se pehle drawing aur specifications check karein.\n\nENDING:\nAise hi Civil Engineering knowledge ke liye Civil Billing Academy ko subscribe karein!`;
+}
+function copyScript(){
+const x=document.getElementById('result');
+if(!x.value){alert('Generate a script first');return}
+x.select();document.execCommand('copy');alert('Script copied');
+}
+function addContent(){
+const title=document.getElementById('title').value.trim();
+const type=document.getElementById('type').value;
+const date=document.getElementById('date').value;
+if(!title||!date){alert('Enter title and date');return}
+const items=getItems();
+items.push({title,type,date});
+localStorage.setItem('cbaItems',JSON.stringify(items));
+document.getElementById('title').value='';
+render();
+}
+function render(){
+const items=getItems();
+document.getElementById('videoCount').textContent=items.filter(x=>x.type==='Video').length;
+document.getElementById('postCount').textContent=items.filter(x=>x.type==='Educational Image').length;
+document.getElementById('totalCount').textContent=items.length;
+document.getElementById('queue').innerHTML=items.length?items.map((x,i)=>
+`<div class="item"><b>${escapeHTML(x.title)}</b><br><small>${escapeHTML(x.type)} | ${escapeHTML(x.date)}</small><br><button onclick="removeItem(${i})">Delete</button></div>`
+).join(''):'No content added yet.';
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function removeItem(i){
+const items=getItems();items.splice(i,1);
+localStorage.setItem('cbaItems',JSON.stringify(items));render();
+}
+render();
+</script>
+</body>
+</html>
